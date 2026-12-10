@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+.venv
+chroma
+**/__pycache__
+**/.pytest_cache
+dashboard/node_modules
+dashboard/dist

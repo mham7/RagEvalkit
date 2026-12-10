@@ -1,0 +1,41 @@
+x-app: &app
+  build:
+    context: .
+    target: app
+  image: rag-eval-kit:latest
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - ./data/docs:/app/data/docs:ro
+    - ./evals/runs:/app/evals/runs
+    - ./redteam/runs:/app/redteam/runs
+    - chroma:/app/chroma
+
+services:
+  app:
+    <<: *app
+    ports:
+      # Localhost only: the API has no authentication.
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+
+  cli:
+    <<: *app
+    profiles: [tools]
+    entrypoint: ["python", "-m", "rag"]
+    healthcheck:
+      disable: true
+
+  test:
+    build:
+      context: .
+      target: test
+    image: rag-eval-kit:test
+    profiles: [tools]
+
+volumes:
+  chroma:
