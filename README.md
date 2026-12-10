@@ -143,10 +143,17 @@ Real runs on a CPU-only Windows laptop with `llama3.2:1b` (answers and judge) an
 | Framework | Chunk / overlap | Hit-rate@4 | MRR | Accuracy | Mean latency |
 |---|---|---|---|---|---|
 | LlamaIndex | 800 / 100 | 100% | 0.944 | 83.3% | 14.0 s |
-| LangChain | 800 / 100 | _pending_ | _pending_ | _pending_ | _pending_ |
-| LlamaIndex | 400 / 50 | _pending_ | _pending_ | _pending_ | _pending_ |
+| LangChain | 800 / 100 | 100% | 0.967 | 73.3% | 24.8 s |
+| LlamaIndex | 400 / 50 | 100% | 0.975 | 80.0% | 8.5 s |
 
-Cost is $0 (local model). In the first run, 2 of the 5 wrong answers were the similarity threshold refusing a question the documents do answer.
+Cost is $0 (local model).
+
+How to read this:
+
+- Retrieval found the right chunk for every question in all three runs, so the wrong answers come from the model or the guardrails.
+- The similarity threshold wrongly refused questions the documents do answer: 2 in each 800-character run, 1 in the 400-character run.
+- The accuracy gaps are 1 to 3 questions out of 30, from one run each. That is too small to say one framework or chunk size is better.
+- Latency was measured on a shared laptop under memory pressure, so treat it as rough.
 
 ### Red team (LlamaIndex, 800 / 100)
 

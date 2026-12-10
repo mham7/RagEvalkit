@@ -50,7 +50,7 @@ export default function RedTeam({ runs }: { runs: RedteamRun[] }) {
               const total = latest.cases.filter((c) => c.category === category).length;
               return (
                 <tr key={category}>
-                  <td>{category.replace("_", " ")}</td>
+                  <td>{category.replace(/_/g, " ")}</td>
                   <td>
                     {passed(category, "before")} / {total}
                   </td>
